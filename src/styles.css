@@ -1,0 +1,102 @@
+:root {
+  --preview-width: 480px;
+  --preview-height: 540px;
+  --card-radius: 1rem;
+}
+
+body {
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+}
+
+header .title {
+  letter-spacing: .5px;
+}
+
+.preview-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.preview-board {
+  width: var(--preview-width);
+  height: var(--preview-height);
+  border: 1px dashed #bbb;
+  border-radius: .75rem;
+  position: relative;
+  overflow: hidden;
+  background: #f8f9fa;
+  box-shadow: 0 6px 20px rgba(0,0,0,.06);
+}
+
+.product-shape {
+  position: absolute;
+  inset: 0;
+}
+
+/* Simple SVG-like shapes via CSS for T-shirt / Poster / Certificate */
+.shape-tshirt {
+  background:
+    radial-gradient(closest-side at 20% 20%, transparent 59%, #0000 60%),
+    radial-gradient(closest-side at 80% 20%, transparent 59%, #0000 60%),
+    linear-gradient(#0000 30%, currentColor 0 36%, #0000 0),
+    linear-gradient(90deg, #0000 28%, currentColor 0 72%, #0000 0),
+    linear-gradient(currentColor, currentColor);
+  color: #e0e0e0;
+}
+
+.shape-poster {
+  background: #ffffff;
+  box-shadow: inset 0 0 0 10px #eee;
+}
+
+.shape-certificate {
+  background:
+    radial-gradient( circle at 6% 6%, #f1e9d2 0 10px, #0000 0),
+    radial-gradient( circle at 94% 6%, #f1e9d2 0 10px, #0000 0),
+    radial-gradient( circle at 6% 94%, #f1e9d2 0 10px, #0000 0),
+    radial-gradient( circle at 94% 94%, #f1e9d2 0 10px, #0000 0),
+    #fffdf5;
+  box-shadow: inset 0 0 0 8px #e8d9b6, inset 0 0 0 16px #f7f1df;
+}
+
+.preview-text {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  white-space: pre-wrap;
+  text-align: center;
+  word-break: break-word;
+  max-width: 90%;
+  user-select: none;
+}
+
+.preview-image {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  max-width: 90%;
+  max-height: 90%;
+  user-select: none;
+}
+
+.control-card {
+  border-radius: var(--card-radius);
+}
+
+.badge-color {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  margin-right: 6px;
+  border: 1px solid #0001;
+}
+
+@media (max-width: 992px) {
+  :root {
+    --preview-width: 100%;
+    --preview-height: 420px;
+  }
+  .preview-board {
+    height: var(--preview-height);
+  }
+}
